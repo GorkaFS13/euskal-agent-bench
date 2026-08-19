@@ -20,6 +20,8 @@ def build_summary(result_files: list[Path]) -> dict:
     cells = []
     for path in sorted(result_files):
         data = json.loads(path.read_text())
+        if data["provider"] == "mock":  # smoke-test cells never reach the leaderboard
+            continue
         runs = data["runs"]
         n = len(runs)
         by_dimension = {}

@@ -172,7 +172,7 @@ Esperado (eu): `astelehena`
 
 ### fmt-01
 ```
-Erantzun zehazki 'kaixo mundua' esaldiarekin, maiuskuletan jarrita. Besterik ez.
+Bihurtu 'kaixo mundua' esaldia maiuskuletara eta erantzun bihurtutako esaldiarekin.
 ```
 Esperado (eu): `KAIXO MUNDUA`
 
@@ -190,18 +190,18 @@ Esperado (eu): `{"emaitza":12}`
 
 ### fmt-04
 ```
-Idatzi 'eguzki' hitza hiru aldiz, marratxo bakunez bereizita, besterik ez.
+Erantzun 'eguzki' hitza hiru aldiz idatzita, marratxo bakunez bereizita.
 ```
 Esperado (eu): `eguzki-eguzki-eguzki`
 
 ### fmt-05
 ```
-Idatzi 42 zenbakia hitzez, minuskulaz.
+Erantzun 42 zenbakia hitzez idatzita, minuskulaz.
 ```
 Esperado (eu): `berrogeita bi`
 
 ### fmt-06
 ```
-Alderantzikatu 'agentea' hitzaren letrak eta erantzun emaitzarekin bakarrik.
+Alderantzikatu 'agentea' hitzaren letrak eta erantzun alderantzikatutako hitzarekin.
 ```
 Esperado (eu): `aetnega`

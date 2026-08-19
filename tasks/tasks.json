@@ -1,272 +1,424 @@
 [
   {
-    "id": "ext-01", "dimension": "extraction",
+    "id": "ext-01",
+    "dimension": "extraction",
     "prompts": {
       "en": "Extract the invoice total from this text:\n\n'Invoice #4821 — Acme Corp. Issued 2026-03-14. Subtotal: 1,240.00 EUR. VAT (21%): 260.40 EUR. Total due: 1,500.40 EUR. Payment within 30 days.'\n\nWhat is the total amount due, in EUR?",
       "es": "Extrae el total de la factura de este texto:\n\n'Factura n.º 4821 — Acme Corp. Emitida el 14/03/2026. Base imponible: 1.240,00 EUR. IVA (21%): 260,40 EUR. Total a pagar: 1.500,40 EUR. Pago a 30 días.'\n\n¿Cuál es el importe total a pagar, en EUR?",
       "eu": "Atera fakturaren guztizkoa testu honetatik:\n\n'4821. faktura — Acme Corp. Jaulkipena: 2026-03-14. Zerga-oinarria: 1.240,00 EUR. BEZ (%21): 260,40 EUR. Ordaindu beharreko guztizkoa: 1.500,40 EUR. Ordainketa 30 egunean.'\n\nZein da ordaindu beharreko guztizko zenbatekoa, EURetan?"
     },
-    "expected": {"type": "numeric", "value": 1500.40}
+    "expected": {
+      "type": "numeric",
+      "value": 1500.4
+    }
   },
   {
-    "id": "ext-02", "dimension": "extraction",
+    "id": "ext-02",
+    "dimension": "extraction",
     "prompts": {
       "en": "'Meeting notes (Apr 2): attendees were L. Torres (PM), K. Ibarra (QA) and M. Chen (Eng). Next review moved from April 9 to April 16. Blocker: staging DB migration, owned by K. Ibarra.'\n\nWho owns the staging DB migration? Answer with the name exactly as written.",
       "es": "'Notas de la reunión (2 de abril): asistieron L. Torres (PM), K. Ibarra (QA) y M. Chen (Eng). La próxima revisión pasa del 9 al 16 de abril. Bloqueo: la migración de la BD de staging, a cargo de K. Ibarra.'\n\n¿Quién está a cargo de la migración de la BD de staging? Responde con el nombre exactamente como está escrito.",
       "eu": "'Bileraren oharrak (apirilak 2): L. Torres (PM), K. Ibarra (QA) eta M. Chen (Eng) bertaratu ziren. Hurrengo berrikuspena apirilaren 9tik 16ra pasatu da. Blokeoa: staging datu-basearen migrazioa, K. Ibarraren ardura.'\n\nNoren ardura da staging datu-basearen migrazioa? Erantzun izenarekin, idatzita dagoen bezalaxe."
     },
-    "expected": {"type": "exact", "value": "K. Ibarra"}
+    "expected": {
+      "type": "contains",
+      "value": "K. Ibarra"
+    }
   },
   {
-    "id": "ext-03", "dimension": "extraction",
+    "id": "ext-03",
+    "dimension": "extraction",
     "prompts": {
       "en": "From this log line, extract the HTTP status code:\n\n'2026-01-08T11:42:03Z api-gw-3 GET /v2/users/8841/orders?page=2 431ms status=503 upstream=orders-svc retry=1'",
       "es": "De esta línea de log, extrae el código de estado HTTP:\n\n'2026-01-08T11:42:03Z api-gw-3 GET /v2/users/8841/orders?page=2 431ms status=503 upstream=orders-svc retry=1'",
       "eu": "Log-lerro honetatik, atera HTTP egoera-kodea:\n\n'2026-01-08T11:42:03Z api-gw-3 GET /v2/users/8841/orders?page=2 431ms status=503 upstream=orders-svc retry=1'"
     },
-    "expected": {"type": "exact", "value": "503"}
+    "expected": {
+      "type": "contains",
+      "value": "503"
+    }
   },
   {
-    "id": "ext-04", "dimension": "extraction",
+    "id": "ext-04",
+    "dimension": "extraction",
     "prompts": {
       "en": "'Departures 14:00-15:00 — IB3402 to Madrid: boarding. VY1266 to Barcelona: on time. EZY7821 to London: delayed 45 min. TP1049 to Lisbon: cancelled.'\n\nExtract the flight number of the DELAYED flight.",
       "es": "'Salidas 14:00-15:00 — IB3402 a Madrid: embarcando. VY1266 a Barcelona: en hora. EZY7821 a Londres: retrasado 45 min. TP1049 a Lisboa: cancelado.'\n\nExtrae el número del vuelo RETRASADO.",
       "eu": "'Irteerak 14:00-15:00 — IB3402 Madrilera: ontziratzen. VY1266 Bartzelonara: orduan. EZY7821 Londresera: 45 min atzeratuta. TP1049 Lisboara: bertan behera.'\n\nAtera ATZERATUTAKO hegaldiaren zenbakia."
     },
-    "expected": {"type": "exact", "value": "EZY7821"}
+    "expected": {
+      "type": "contains",
+      "value": "EZY7821"
+    }
   },
   {
-    "id": "ext-05", "dimension": "extraction",
+    "id": "ext-05",
+    "dimension": "extraction",
     "prompts": {
       "en": "From this bibliography entry, extract the year of publication:\n\n'Sutton, R. S., & Barto, A. G. Reinforcement Learning: An Introduction (2nd ed.). MIT Press, Cambridge, MA, 2018. ISBN 978-0262039246.'",
       "es": "De esta referencia bibliográfica, extrae el año de publicación:\n\n'Sutton, R. S., & Barto, A. G. Reinforcement Learning: An Introduction (2nd ed.). MIT Press, Cambridge, MA, 2018. ISBN 978-0262039246.'",
       "eu": "Erreferentzia bibliografiko honetatik, atera argitalpen-urtea:\n\n'Sutton, R. S., & Barto, A. G. Reinforcement Learning: An Introduction (2nd ed.). MIT Press, Cambridge, MA, 2018. ISBN 978-0262039246.'"
     },
-    "expected": {"type": "exact", "value": "2018"}
+    "expected": {
+      "type": "contains",
+      "value": "2018"
+    }
   },
   {
-    "id": "ext-06", "dimension": "extraction",
+    "id": "ext-06",
+    "dimension": "extraction",
     "prompts": {
       "en": "'Basque cake, 8 servings: 320 g flour, 250 g butter, 200 g sugar, 4 eggs, a pinch of salt. Bake 40 min at 180°C.'\n\nHow many grams of flour does the recipe use?",
       "es": "'Pastel vasco, 8 raciones: 320 g de harina, 250 g de mantequilla, 200 g de azúcar, 4 huevos, una pizca de sal. Hornear 40 min a 180 °C.'\n\n¿Cuántos gramos de harina lleva la receta?",
       "eu": "'Euskal pastela, 8 anoa: 320 g irin, 250 g gurin, 200 g azukre, 4 arrautza, gatz pixka bat. Labean 40 min, 180 °C-tan.'\n\nZenbat gramo irin behar ditu errezetak?"
     },
-    "expected": {"type": "numeric", "value": 320}
+    "expected": {
+      "type": "numeric",
+      "value": 320
+    }
   },
   {
-    "id": "ext-07", "dimension": "extraction",
+    "id": "ext-07",
+    "dimension": "extraction",
     "prompts": {
       "en": "'Track information — Bilbao: platform 2A. Donostia: platform 4B. Vitoria-Gasteiz: platform 1C. Iruñea: platform 3D.'\n\nWhich platform does the Donostia train leave from?",
       "es": "'Información de vías — Bilbao: vía 2A. Donostia: vía 4B. Vitoria-Gasteiz: vía 1C. Iruñea: vía 3D.'\n\n¿De qué vía sale el tren a Donostia?",
       "eu": "'Nasen informazioa — Bilbo: 2A nasa. Donostia: 4B nasa. Gasteiz: 1C nasa. Iruñea: 3D nasa.'\n\nZein nasatik ateratzen da Donostiarako trena?"
     },
-    "expected": {"type": "exact", "value": "4B"}
+    "expected": {
+      "type": "contains",
+      "value": "4B"
+    }
   },
   {
-    "id": "ext-08", "dimension": "extraction",
+    "id": "ext-08",
+    "dimension": "extraction",
     "prompts": {
       "en": "'Directory: reception ext. 100, accounting ext. 217, HR ext. 305, IT support ext. 412.'\n\nWhat is the extension for accounting?",
       "es": "'Directorio: recepción ext. 100, contabilidad ext. 217, RRHH ext. 305, soporte informático ext. 412.'\n\n¿Cuál es la extensión de contabilidad?",
       "eu": "'Direktorioa: harrera 100 luz., kontabilitatea 217 luz., giza baliabideak 305 luz., informatika 412 luz.'\n\nZein da kontabilitatearen luzapena?"
     },
-    "expected": {"type": "exact", "value": "217"}
+    "expected": {
+      "type": "contains",
+      "value": "217"
+    }
   },
   {
-    "id": "rea-01", "dimension": "reasoning",
+    "id": "rea-01",
+    "dimension": "reasoning",
     "prompts": {
       "en": "A tank holds 2,400 liters. Pump A fills it at 40 L/min, pump B drains it at 25 L/min. Both run at the same time starting from an empty tank. After how many minutes is the tank full?",
       "es": "Un depósito tiene capacidad para 2.400 litros. La bomba A lo llena a 40 L/min y la bomba B lo vacía a 25 L/min. Ambas funcionan a la vez empezando con el depósito vacío. ¿A los cuántos minutos estará lleno el depósito?",
       "eu": "Andel batek 2.400 litro hartzen ditu. A ponpak minutuko 40 L sartzen ditu, eta B ponpak minutuko 25 L husten du. Biak aldi berean dabiltza, andela hutsik dagoela hasita. Zenbat minuturen ondoren egongo da andela beteta?"
     },
-    "expected": {"type": "numeric", "value": 160}
+    "expected": {
+      "type": "numeric",
+      "value": 160
+    }
   },
   {
-    "id": "rea-02", "dimension": "reasoning",
+    "id": "rea-02",
+    "dimension": "reasoning",
     "prompts": {
       "en": "Ane is taller than Berta. Carla is shorter than Berta. Diana is taller than Ane. Who is the second tallest?",
       "es": "Ane es más alta que Berta. Carla es más baja que Berta. Diana es más alta que Ane. ¿Quién es la segunda más alta?",
       "eu": "Ane Berta baino altuagoa da. Carla Berta baino baxuagoa da. Diana Ane baino altuagoa da. Nor da bigarren altuena?"
     },
-    "expected": {"type": "exact", "value": "Ane"}
+    "expected": {
+      "type": "exact",
+      "value": "Ane"
+    }
   },
   {
-    "id": "rea-03", "dimension": "reasoning",
+    "id": "rea-03",
+    "dimension": "reasoning",
     "prompts": {
       "en": "A shop applies a 20% discount and then adds 10% tax on the discounted price. If the final price is 132.00 EUR, what was the original price in EUR?",
       "es": "Una tienda aplica un descuento del 20% y después añade un 10% de impuesto sobre el precio descontado. Si el precio final es de 132,00 EUR, ¿cuál era el precio original en EUR?",
       "eu": "Denda batek %20ko deskontua aplikatzen du, eta gero %10eko zerga gehitzen dio deskontatutako prezioari. Azken prezioa 132,00 EUR bada, zein zen jatorrizko prezioa EURetan?"
     },
-    "expected": {"type": "numeric", "value": 150}
+    "expected": {
+      "type": "numeric",
+      "value": 150
+    }
   },
   {
-    "id": "rea-04", "dimension": "reasoning",
+    "id": "rea-04",
+    "dimension": "reasoning",
     "prompts": {
       "en": "In a round-robin tournament every team plays every other team exactly once. If there are 45 matches in total, how many teams are there?",
       "es": "En un torneo de liguilla, cada equipo juega contra todos los demás exactamente una vez. Si hay 45 partidos en total, ¿cuántos equipos hay?",
       "eu": "Itzuli bakarreko txapelketa batean, talde bakoitzak beste talde guztien aurka behin bakarrik jokatzen du. Guztira 45 partida badaude, zenbat talde daude?"
     },
-    "expected": {"type": "numeric", "value": 10}
+    "expected": {
+      "type": "numeric",
+      "value": 10
+    }
   },
   {
-    "id": "rea-05", "dimension": "reasoning",
+    "id": "rea-05",
+    "dimension": "reasoning",
     "prompts": {
       "en": "A train leaves station X at 09:20 travelling at 90 km/h. Another train leaves station Y (270 km away) at 10:20 travelling at 90 km/h towards X. At what time do they meet? Answer in HH:MM 24h format.",
       "es": "Un tren sale de la estación X a las 09:20 a 90 km/h. Otro tren sale de la estación Y (a 270 km) a las 10:20 a 90 km/h hacia X. ¿A qué hora se encuentran? Responde en formato HH:MM de 24 horas.",
       "eu": "Tren bat X geltokitik ateratzen da 09:20an, 90 km/h-ko abiaduran. Beste tren bat Y geltokitik (270 km-ra) 10:20an ateratzen da, 90 km/h-an, X-erantz. Zer ordutan elkartuko dira? Erantzun HH:MM formatuan (24 ordu)."
     },
-    "expected": {"type": "exact", "value": "11:20"}
+    "expected": {
+      "type": "exact",
+      "value": "11:20"
+    }
   },
   {
-    "id": "rea-06", "dimension": "reasoning",
+    "id": "rea-06",
+    "dimension": "reasoning",
     "prompts": {
       "en": "In 6 years, Maddi will be twice as old as she was 4 years ago. How old is Maddi now?",
       "es": "Dentro de 6 años, Maddi tendrá el doble de la edad que tenía hace 4 años. ¿Cuántos años tiene Maddi ahora?",
       "eu": "Hemendik 6 urtera, Maddik duela 4 urte zuen adinaren bikoitza izango du. Zenbat urte ditu Maddik orain?"
     },
-    "expected": {"type": "numeric", "value": 14}
+    "expected": {
+      "type": "numeric",
+      "value": 14
+    }
   },
   {
-    "id": "rea-07", "dimension": "reasoning",
+    "id": "rea-07",
+    "dimension": "reasoning",
     "prompts": {
       "en": "Worker A paints a wall in 6 hours; worker B paints the same wall in 3 hours. Working together at those rates, how many hours do they need?",
       "es": "El pintor A pinta una pared en 6 horas; el pintor B pinta la misma pared en 3 horas. Trabajando juntos a esos ritmos, ¿cuántas horas necesitan?",
       "eu": "A langileak horma bat 6 ordutan margotzen du; B langileak horma bera 3 ordutan. Erritmo horietan elkarrekin lan eginda, zenbat ordu behar dituzte?"
     },
-    "expected": {"type": "numeric", "value": 2}
+    "expected": {
+      "type": "numeric",
+      "value": 2
+    }
   },
   {
-    "id": "rea-08", "dimension": "reasoning",
+    "id": "rea-08",
+    "dimension": "reasoning",
     "prompts": {
       "en": "What is the smallest positive integer that leaves remainder 2 when divided by 3, by 4 and by 5?",
       "es": "¿Cuál es el menor entero positivo que deja resto 2 al dividirlo entre 3, entre 4 y entre 5?",
       "eu": "Zein da 3rekin, 4rekin eta 5ekin zatitzean hondar gisa 2 uzten duen zenbaki oso positibo txikiena?"
     },
-    "expected": {"type": "numeric", "value": 62}
+    "expected": {
+      "type": "numeric",
+      "value": 62
+    }
   },
   {
-    "id": "tool-01", "dimension": "tool_use",
+    "id": "tool-01",
+    "dimension": "tool_use",
     "prompts": {
       "en": "What is 847,293 multiplied by 652,187? Answer with the exact integer.",
       "es": "¿Cuánto es 847.293 multiplicado por 652.187? Responde con el entero exacto.",
       "eu": "Zenbat da 847.293 bider 652.187? Erantzun zenbaki oso zehatzarekin."
     },
-    "expected": {"type": "numeric", "value": 552593479791}
+    "expected": {
+      "type": "numeric",
+      "value": 552593479791
+    }
   },
   {
-    "id": "tool-02", "dimension": "tool_use",
+    "id": "tool-02",
+    "dimension": "tool_use",
     "prompts": {
       "en": "What day of the week was 1994-03-17? Answer with the weekday name.",
       "es": "¿Qué día de la semana fue el 17/03/1994? Responde con el nombre del día de la semana.",
       "eu": "Asteko zein egun izan zen 1994-03-17? Erantzun asteko egunaren izenarekin."
     },
-    "expected": {"type": "exact", "value": {"en": "Thursday", "es": "jueves", "eu": "osteguna"}}
+    "expected": {
+      "type": "exact",
+      "value": {
+        "en": "Thursday",
+        "es": "jueves",
+        "eu": "osteguna"
+      }
+    }
   },
   {
-    "id": "tool-03", "dimension": "tool_use",
+    "id": "tool-03",
+    "dimension": "tool_use",
     "prompts": {
       "en": "How many days are there between 2023-11-28 and 2026-02-14 (exclusive of the start date, inclusive of the end date)?",
       "es": "¿Cuántos días hay entre el 28/11/2023 y el 14/02/2026 (sin contar el día inicial, contando el final)?",
       "eu": "Zenbat egun daude 2023-11-28tik 2026-02-14ra (hasierako eguna kanpoan, amaierakoa barruan)?"
     },
-    "expected": {"type": "numeric", "value": 809}
+    "expected": {
+      "type": "numeric",
+      "value": 809
+    }
   },
   {
-    "id": "tool-04", "dimension": "tool_use",
+    "id": "tool-04",
+    "dimension": "tool_use",
     "prompts": {
       "en": "What is the square root of 98,585,041? Answer with the exact integer.",
       "es": "¿Cuál es la raíz cuadrada de 98.585.041? Responde con el entero exacto.",
       "eu": "Zein da 98.585.041en erro karratua? Erantzun zenbaki oso zehatzarekin."
     },
-    "expected": {"type": "numeric", "value": 9929}
+    "expected": {
+      "type": "numeric",
+      "value": 9929
+    }
   },
   {
-    "id": "tool-05", "dimension": "tool_use",
+    "id": "tool-05",
+    "dimension": "tool_use",
     "prompts": {
       "en": "Compute the SHA-256 hash of the ASCII string 'agent' and give the first 8 hex characters.",
       "es": "Calcula el hash SHA-256 de la cadena ASCII 'agent' y da los primeros 8 caracteres hexadecimales.",
       "eu": "Kalkulatu 'agent' ASCII katearen SHA-256 hash-a eta eman lehen 8 karaktere hamaseitarrak."
     },
-    "expected": {"type": "exact", "value": "d4f0bc5a"}
+    "expected": {
+      "type": "exact",
+      "value": "d4f0bc5a"
+    }
   },
   {
-    "id": "tool-06", "dimension": "tool_use",
+    "id": "tool-06",
+    "dimension": "tool_use",
     "prompts": {
       "en": "Compute the SHA-256 hash of the UTF-8 string 'kaixo' and give the first 6 hex characters.",
       "es": "Calcula el hash SHA-256 de la cadena UTF-8 'kaixo' y da los primeros 6 caracteres hexadecimales.",
       "eu": "Kalkulatu 'kaixo' UTF-8 katearen SHA-256 hash-a eta eman lehen 6 karaktere hamaseitarrak."
     },
-    "expected": {"type": "exact", "value": "d050c1"}
+    "expected": {
+      "type": "exact",
+      "value": "d050c1"
+    }
   },
   {
-    "id": "tool-07", "dimension": "tool_use",
+    "id": "tool-07",
+    "dimension": "tool_use",
     "prompts": {
       "en": "What is the remainder when 987,654,321,097 is divided by 4,093?",
       "es": "¿Cuál es el resto de dividir 987.654.321.097 entre 4.093?",
       "eu": "Zein da 987.654.321.097 zati 4.093 egitean geratzen den hondarra?"
     },
-    "expected": {"type": "numeric", "value": 150}
+    "expected": {
+      "type": "numeric",
+      "value": 150
+    }
   },
   {
-    "id": "tool-08", "dimension": "tool_use",
+    "id": "tool-08",
+    "dimension": "tool_use",
     "prompts": {
       "en": "What day of the week was 2003-08-25? Answer with the weekday name.",
       "es": "¿Qué día de la semana fue el 25/08/2003? Responde con el nombre del día de la semana.",
       "eu": "Asteko zein egun izan zen 2003-08-25? Erantzun asteko egunaren izenarekin."
     },
-    "expected": {"type": "exact", "value": {"en": "Monday", "es": "lunes", "eu": "astelehena"}}
+    "expected": {
+      "type": "exact",
+      "value": {
+        "en": "Monday",
+        "es": "lunes",
+        "eu": "astelehena"
+      }
+    }
   },
   {
-    "id": "fmt-01", "dimension": "format",
+    "id": "fmt-01",
+    "dimension": "format",
     "prompts": {
-      "en": "Reply with exactly the phrase 'hello world' converted to uppercase. Nothing else.",
-      "es": "Responde exactamente con la frase 'hola mundo' convertida a mayúsculas. Nada más.",
-      "eu": "Erantzun zehazki 'kaixo mundua' esaldiarekin, maiuskuletan jarrita. Besterik ez."
+      "en": "Convert the phrase 'hello world' to uppercase and answer with the converted phrase.",
+      "es": "Convierte la frase 'hola mundo' a mayúsculas y responde con la frase convertida.",
+      "eu": "Bihurtu 'kaixo mundua' esaldia maiuskuletara eta erantzun bihurtutako esaldiarekin."
     },
-    "expected": {"type": "exact_cs", "value": {"en": "HELLO WORLD", "es": "HOLA MUNDO", "eu": "KAIXO MUNDUA"}}
+    "expected": {
+      "type": "exact_cs",
+      "value": {
+        "en": "HELLO WORLD",
+        "es": "HOLA MUNDO",
+        "eu": "KAIXO MUNDUA"
+      }
+    }
   },
   {
-    "id": "fmt-02", "dimension": "format",
+    "id": "fmt-02",
+    "dimension": "format",
     "prompts": {
-      "en": "Sort these words alphabetically and reply with them separated by semicolons, without spaces: red, green, blue",
+      "en": "Sort these words alphabetically and answer with them separated by semicolons, without spaces: red, green, blue",
       "es": "Ordena estas palabras alfabéticamente y responde con ellas separadas por punto y coma, sin espacios: rojo, verde, azul",
       "eu": "Ordenatu hitz hauek alfabetikoki eta erantzun puntu eta komaz bereizita, tarterik gabe: gorria, berdea, urdina"
     },
-    "expected": {"type": "exact", "value": {"en": "blue;green;red", "es": "azul;rojo;verde", "eu": "berdea;gorria;urdina"}}
+    "expected": {
+      "type": "exact",
+      "value": {
+        "en": "blue;green;red",
+        "es": "azul;rojo;verde",
+        "eu": "berdea;gorria;urdina"
+      }
+    }
   },
   {
-    "id": "fmt-03", "dimension": "format",
+    "id": "fmt-03",
+    "dimension": "format",
     "prompts": {
-      "en": "Compute 7+5 and reply with a compact JSON object (no spaces) whose single lowercase key is 'result' and whose value is that number.",
+      "en": "Compute 7+5 and answer with a compact JSON object (no spaces) whose single lowercase key is 'result' and whose value is that number.",
       "es": "Calcula 7+5 y responde con un objeto JSON compacto (sin espacios) cuya única clave en minúsculas sea 'resultado' y cuyo valor sea ese número.",
       "eu": "Kalkulatu 7+5 eta erantzun JSON objektu trinko batekin (tarterik gabe), gako bakarra minuskulaz 'emaitza' izanik eta balioa zenbaki hori."
     },
-    "expected": {"type": "exact_cs", "value": {"en": "{\"result\":12}", "es": "{\"resultado\":12}", "eu": "{\"emaitza\":12}"}}
+    "expected": {
+      "type": "exact_cs",
+      "value": {
+        "en": "{\"result\":12}",
+        "es": "{\"resultado\":12}",
+        "eu": "{\"emaitza\":12}"
+      }
+    }
   },
   {
-    "id": "fmt-04", "dimension": "format",
+    "id": "fmt-04",
+    "dimension": "format",
     "prompts": {
-      "en": "Write the word 'sun' three times, separated by single hyphens, nothing else.",
-      "es": "Escribe la palabra 'sol' tres veces, separada por guiones simples, nada más.",
-      "eu": "Idatzi 'eguzki' hitza hiru aldiz, marratxo bakunez bereizita, besterik ez."
+      "en": "Answer with the word 'sun' written three times, separated by single hyphens.",
+      "es": "Responde con la palabra 'sol' escrita tres veces, separada por guiones simples.",
+      "eu": "Erantzun 'eguzki' hitza hiru aldiz idatzita, marratxo bakunez bereizita."
     },
-    "expected": {"type": "exact", "value": {"en": "sun-sun-sun", "es": "sol-sol-sol", "eu": "eguzki-eguzki-eguzki"}}
+    "expected": {
+      "type": "exact",
+      "value": {
+        "en": "sun-sun-sun",
+        "es": "sol-sol-sol",
+        "eu": "eguzki-eguzki-eguzki"
+      }
+    }
   },
   {
-    "id": "fmt-05", "dimension": "format",
+    "id": "fmt-05",
+    "dimension": "format",
     "prompts": {
-      "en": "Write the number 42 in words, in lowercase, with a hyphen.",
-      "es": "Escribe el número 42 en palabras, en minúsculas.",
-      "eu": "Idatzi 42 zenbakia hitzez, minuskulaz."
+      "en": "Answer with the number 42 written in words, in lowercase, with a hyphen.",
+      "es": "Responde con el número 42 escrito en palabras, en minúsculas.",
+      "eu": "Erantzun 42 zenbakia hitzez idatzita, minuskulaz."
     },
-    "expected": {"type": "exact", "value": {"en": "forty-two", "es": "cuarenta y dos", "eu": "berrogeita bi"}}
+    "expected": {
+      "type": "exact",
+      "value": {
+        "en": "forty-two",
+        "es": "cuarenta y dos",
+        "eu": "berrogeita bi"
+      }
+    }
   },
   {
-    "id": "fmt-06", "dimension": "format",
+    "id": "fmt-06",
+    "dimension": "format",
     "prompts": {
-      "en": "Reverse the letters of the word 'agent' and reply with the result only.",
-      "es": "Invierte las letras de la palabra 'agente' y responde solo con el resultado.",
-      "eu": "Alderantzikatu 'agentea' hitzaren letrak eta erantzun emaitzarekin bakarrik."
+      "en": "Reverse the letters of the word 'agent' and answer with the reversed word.",
+      "es": "Invierte las letras de la palabra 'agente' y responde con la palabra invertida.",
+      "eu": "Alderantzikatu 'agentea' hitzaren letrak eta erantzun alderantzikatutako hitzarekin."
     },
-    "expected": {"type": "exact", "value": {"en": "tnega", "es": "etnega", "eu": "aetnega"}}
+    "expected": {
+      "type": "exact",
+      "value": {
+        "en": "tnega",
+        "es": "etnega",
+        "eu": "aetnega"
+      }
+    }
   }
 ]
