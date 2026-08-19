@@ -1,5 +1,7 @@
 # euskal-agent-bench
 
+[![tests](https://github.com/GorkaFS13/euskal-agent-bench/actions/workflows/tests.yml/badge.svg)](https://github.com/GorkaFS13/euskal-agent-bench/actions/workflows/tests.yml)
+
 **Do LLM agents *work* in Basque?** The same 30-task battery, run in English, Spanish and Basque — as plain prompting and as a tool-using agent — measuring not just accuracy but whether the *agentic stack itself* (output contracts, tool calling) survives a low-resource language.
 
 **📊 Live leaderboard → [gorkafs13.github.io/euskal-agent-bench](https://gorkafs13.github.io/euskal-agent-bench/)**
@@ -27,10 +29,28 @@ None of them measures what models **do** in Basque: follow a strict output contr
 - **Two architectures**: direct prompting vs a single tool-using agent (native tool use, shared loop, turn budget).
 - **Telemetry**: every tool call is classified — executed OK, execution error (bad arguments), or hallucinated (nonexistent tool).
 - **Repetitions**: n runs per cell with mean ± std; scoring accepts both decimal conventions (`1,500.40` / `1.500,40`) and per-language expected values (Thursday / jueves / osteguna).
+- **Scoring by dimension**: `extraction` is scored by containment (it measures retrieval; compliance has its own dimension), `format` by exact match, the rest numeric/exact. Tool outputs are deliberately English (as real tools are) — translating them is part of the job.
+- **Language leaks**: a failed answer that would *pass in another language* (e.g. `Thursday` on a Basque-contract task) is counted separately — cross-language leakage is its own failure mode.
 
 ## 📈 Results
 
-*(pending — filled by `python -m src.report` after the run matrix; see the [leaderboard](https://gorkafs13.github.io/euskal-agent-bench/) for the visual version)*
+*(Haiku matrix complete, n=3; frontier-model cells pending — see the [leaderboard](https://gorkafs13.github.io/euskal-agent-bench/) for the visual version)*
+
+| Model | Approach | Lang | Accuracy | extraction | reasoning | tool_use | format | Contract | Tool-valid | $ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| claude-haiku-4-5 | prompting | en | 88% ±0.02 | 100% | 100% | 54% | 100% | 100% | — | 0.10 |
+| claude-haiku-4-5 | prompting | es | 82% ±0.04 | 100% | 92% | 50% | 89% | 100% | — | 0.10 |
+| claude-haiku-4-5 | prompting | eu | 77% ±0.03 | 100% | 100% | 25% | 83% | 100% | — | 0.11 |
+| claude-haiku-4-5 | single-agent | en | 99% ±0.02 | 100% | 100% | 100% | 94% | 99% | 100% | 0.24 |
+| claude-haiku-4-5 | single-agent | es | 97% ±0.03 | 100% | 96% | 92% | 100% | 100% | 100% | 0.26 |
+| claude-haiku-4-5 | single-agent | eu | 87% ±0.03 | 100% | 100% | 75% | 67% | 98% | 98% | 0.29 |
+
+**Interim findings (claude-haiku-4-5):**
+
+1. **Basque doesn't lose intelligence — it loses the agentic layer.** Extraction and reasoning hold at ~100% in Basque; the gap concentrates in `tool_use` (54%→25% prompting) and `format`.
+2. **The tool rescue is incomplete in Basque**: tools lift `tool_use` to 100% in English but only 75% in Basque — the model mistranslates tool outputs (*"Asteazkena"*, *"Igandea"* for Thursday), misspells Basque (*"astolehena"*), or **leaks into English** (5 leaked answers, counted separately).
+3. **Anomaly**: the agent's `format` compliance in Basque (67%) is *worse* than plain prompting's (83%) — tool context appears to tax format compliance in the low-resource language.
+4. The localized output contract itself holds everywhere (98–100%): failures are content failures, not keyword failures.
 
 ## 🚀 Reproduce
 

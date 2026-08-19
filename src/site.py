@@ -18,6 +18,7 @@ from .aggregate import DIMENSIONS
 from .locales import LANGS
 
 LANG_LABELS = {"en": "English", "es": "Español", "eu": "Euskara"}
+SITE_URL = "https://gorkafs13.github.io/euskal-agent-bench/"
 APPROACH_ORDER = {"prompting": 0, "single-agent": 1}
 
 # validated reference palette: first three categorical slots (all-pairs safe)
@@ -74,6 +75,17 @@ header .links a:hover { text-decoration: underline; }
 svg { width: 100%; height: auto; display: block; }
 svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.fcard { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+         display: flex; flex-direction: column; gap: 6px; }
+.fcard .q { color: var(--ink-2); font-size: 0.8rem; }
+.fcard .row { font-size: 0.85rem; }
+.fcard .row code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+                   font-size: 0.82rem; }
+.chip { display: inline-block; font-size: 0.72rem; color: var(--ink-2);
+        border: 1px solid var(--border); border-radius: 99px; padding: 1px 8px;
+        margin-right: 6px; }
+.chip.leak { color: var(--lang-es); border-color: var(--lang-es); font-weight: 600; }
 .tablewrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
 th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--grid); }
@@ -195,6 +207,9 @@ def build_tiles(cells: list[dict]) -> str:
     if eu_prompt and eu:
         lift = (eu["accuracy_mean"] - eu_prompt["accuracy_mean"]) * 100
         tiles.append((f"{lift:+.0f} pts", "what tools add in Basque (agent − prompting)"))
+    total_leaks = sum(c.get("language_leaks", 0) for c in cells if c["lang"] == "eu")
+    if total_leaks:
+        tiles.append((str(total_leaks), "language leaks: Basque tasks answered in another language"))
     return "".join(f'<div class="tile"><div class="v">{v}</div><div class="k">{k}</div></div>'
                    for v, k in tiles)
 
@@ -252,7 +267,8 @@ def build_rq2_panels(cells: list[dict]) -> str:
             if not cell:
                 continue
             cvals[lang] = cell["contract_rate"]
-            cdet[lang] = f"contract compliance {pct(cell['contract_rate'])}"
+            cdet[lang] = (f"contract compliance {pct(cell['contract_rate'])} · "
+                          f"language leaks: {cell.get('language_leaks', 0)}")
             if cell["tool_valid_rate"] is not None:
                 tvals[lang] = cell["tool_valid_rate"]
                 tdet[lang] = (f"valid tool calls {pct(cell['tool_valid_rate'])} · "
@@ -267,6 +283,35 @@ def build_rq2_panels(cells: list[dict]) -> str:
             f"<div><h3 style='font-size:0.92rem;color:var(--ink-2);margin-bottom:8px'>"
             f"Valid tool-call rate (agent)</h3>{bar_chart(tool_groups, width=460)}</div>"
             f"</div>")
+
+
+def build_gallery(cells: list[dict]) -> str:
+    seen, cards = set(), []
+    for cell in sorted((c for c in cells if c["lang"] == "eu"), key=sort_key):
+        for failure in cell.get("failures", []):
+            key = (failure["id"], failure["answer"])
+            if key in seen:
+                continue
+            seen.add(key)
+            answer = ("<em>no answer line</em>" if failure["answer"] is None
+                      else f"<code>{html.escape(failure['answer'])}</code>")
+            leak = (f'<span class="chip leak">answered in '
+                    f'{LANG_LABELS.get(failure["leaked_to"], failure["leaked_to"])}</span>'
+                    if failure["leaked_to"] else "")
+            cards.append(
+                f'<div class="fcard">'
+                f'<div><span class="chip">{failure["dimension"].replace("_", " ")}</span>'
+                f'<span class="chip">{html.escape(cell["model"])} · {cell["approach"]}</span>{leak}</div>'
+                f'<div class="q">{html.escape(failure["prompt_excerpt"])}</div>'
+                f'<div class="row">model said: {answer}</div>'
+                f'<div class="row">expected: <code>{html.escape(failure["expected"])}</code></div>'
+                f"</div>")
+    if not cards:
+        return ""
+    return (f'<div class="card"><h2>What failure looks like in Basque</h2>'
+            f'<div class="sub">Real (deduplicated) failing answers from the Basque cells — '
+            f'misspelled Basque words, answers leaking into another language, '
+            f'format drift.</div><div class="gallery">{"".join(cards[:12])}</div></div>')
 
 
 def build_table(cells: list[dict]) -> str:
@@ -297,6 +342,12 @@ def build_page(summary: dict, repo_url: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>euskal-agent-bench</title>
 <meta name="description" content="Do LLM agents work in Basque? An agentic benchmark across English, Spanish and Basque.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="euskal-agent-bench — do LLM agents work in Basque?">
+<meta property="og:description" content="Same 30-task battery in English, Spanish and Basque: Basque keeps its reasoning but loses the agentic layer — tool use, format compliance, and answers that leak into other languages.">
+<meta property="og:url" content="{SITE_URL}">
+<meta property="og:image" content="{SITE_URL}og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style>
 </head>
 <body>
@@ -325,6 +376,7 @@ def build_page(summary: dict, repo_url: str) -> str:
   {legend()}
   {build_rq2_panels(cells)}
 </div>
+{build_gallery(cells)}
 <div class="card">
   <h2>All cells</h2>
   <div class="sub">Every (model × approach × language) cell. Basque rows in bold.</div>

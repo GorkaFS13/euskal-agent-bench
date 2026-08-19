@@ -13,7 +13,9 @@ def _cell_file(tmp_path, approach, lang, accuracy, name):
                       "contract_rate_mean": 0.95, "cost_usd": 0.10,
                       "total_tokens": 20000},
         "runs": [
-            {"records": [{"tool_errors": 1, "tool_unknown": 0}],
+            {"records": [{"id": "rea-01", "dimension": "reasoning", "passed": False,
+                          "answer": "150", "error": None,
+                          "tool_errors": 1, "tool_unknown": 0}],
              "summary": {"by_dimension": {"extraction": {"passed": 8, "total": 8},
                                           "reasoning": {"passed": 6, "total": 8},
                                           "tool_use": {"passed": 7, "total": 8},
