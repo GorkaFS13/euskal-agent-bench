@@ -1,7 +1,9 @@
-# Validación del euskera — revisar antes de los runs completos
+# Validación del euskera
+
+**✅ Revisado por hablante nativo (Gorka Fernandez Sandin) el 2026-08-20 — sin correcciones.**
 
 Todos los textos en euskera del benchmark, extraídos de las fuentes.
-Marca ✅/✏️ cada bloque. Si corriges algo, corrígelo en el archivo fuente indicado.
+Si en el futuro se corrige algo, corrígelo en el archivo fuente indicado y regenera este doc.
 
 ## System prompts (`src/locales.py`)
 
