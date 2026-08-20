@@ -23,7 +23,7 @@ None of them measures what models **do** in Basque: follow a strict output contr
 
 ## 🔬 Method
 
-- **Battery**: 30 parallel task triplets (en/es/eu — localized, not literally translated): 8 `extraction`, 8 `reasoning`, 8 `tool_use`, 6 `format`. Every computable expected value was **verified with code**, and every Basque string was reviewed by a native speaker (see `VALIDACION-EUSKERA.md`).
+- **Battery**: 30 parallel task triplets (en/es/eu — localized, not literally translated): 8 `extraction`, 8 `reasoning`, 8 `tool_use`, 6 `format`. Every computable expected value was **verified with code**; every Basque string is listed for native-speaker review in `VALIDACION-EUSKERA.md` (review in progress).
 - **Localized output contract**: the system prompt *and* the final-answer keyword are in the task's language. Replying `ANSWER:` to a Basque-contract task is a contract violation — that's a feature, not a bug: contract compliance is one of the measured variables.
 - **Localized tools**: tool *names* stay English (they are code identifiers, as in real systems); tool *descriptions* are served in the task's language.
 - **Two architectures**: direct prompting vs a single tool-using agent (native tool use, shared loop, turn budget).
